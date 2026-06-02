@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Registration</title>
+</head>
+<body>
+     <div>
+         <h1>Employee Registration Form</h1>
+         <form action="{% url 'details' %}" method="POST">
+             {% csrf_token %}
+             <label >Employee Name: <input name="employeeName" ></label><br><br>
+             <label >Employee Id: <input name="employeeId" ></label><br><br>
+             <label >Phone number: <input name="phoneNumber" ></label><br><br>
+             <label >Email Address: <input name="email" ></label><br><br>
+             <label >Address: <input name="address" ></label><br><br>
+             <label >Designation: <input name="designation" ></label><br><br>
+             <button type="submit">click</button>
+         </form>
+     </div>
+</body>
+</html>

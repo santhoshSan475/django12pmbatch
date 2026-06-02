@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>{{data.title}}</title>
+    <link rel="stylesheet" href="{% static 'simple.css' %}">
+</head>
+<body>
+   <h1 class="myClass" >Welcome to Django Template section, {{data.name}}</h1>
+   <img src="{% static 'download (1).jfif' %}" alt="ironMan">
+   <button>click me</button>
+
+   <script src="{% static 'simple.js' %}"></script>
+</body>
+</html>

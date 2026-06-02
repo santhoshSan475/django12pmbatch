@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Passanger details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+    <h1 class="text-center">Passanger Details</h1>
+    <table class="table table-bordered text-center">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>passangerName</th>
+                <th>Age</th>
+                <th>PhoneNumber</th>
+                <th>pickupPoint</th>
+                <th>dropPoint</th>
+                <th>bookingDate</th>
+                <th>boardingDate</th>
+                <th>paymentMethod</th>
+                <th>TicketPrice</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+           {% for p in passanger %}
+              <tr>
+                  <td>{{p.id}}</td>
+                  <td>{{p.passangerName}}</td>
+                  <td>{{p.Age}}</td>
+                  <td>{{p.PhoneNumber}}</td>
+                  <td>{{p.pickupPoint}}</td>
+                  <td>{{p.dropPoint}}</td>
+                  <td>{{p.bookingDate}}</td>
+                  <td>{{p.boardingDate}}</td>
+                  <td>{{p.paymentMethod}}</td>
+                  <td>{{p.TicketPrice}}</td>
+                  <td><button><a href="{% url 'passangerUpdation' p.id %}">Update</a></button></td>
+                  <td><button><a href="{% url 'passangerDeletion' p.id %}">Delete</a></button></td>
+              </tr>
+           {% endfor %}
+        </tbody>
+    </table>
+     <a href="{% url 'passangerCreation' %}">Add Passanger</a>
+</body>
+</html>
